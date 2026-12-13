@@ -1,25 +1,35 @@
-# FJRX Visual Office — 3D Lo-Fi Night Attic for AI Agents
+# FJRX Visual Office — 3D Lo-Fi Night Attic for Google Antigravity
 
-A lightweight, **0-token, zero-dependency** 3D virtual office visualizer for **Google Antigravity** agents and conversations. Built with **Blender Cycles-baked GLBs + vanilla Three.js + Python stdlib** — no `npm install`, no Docker, no database, and **0 extra LLM tokens**.
+> **Built natively for [Google Antigravity](https://antigravity.google) IDE / CLI** — turn your live Antigravity conversations, Custom Agents, and Plugin subagents into animated 3D chibi characters working and hanging out in a cozy Lo-Fi Night Attic.
+
+![Platform: Google Antigravity](https://img.shields.io/badge/Built%20for-Google%20Antigravity-4285F4?style=flat-square)
+![LLM Tokens: 0](https://img.shields.io/badge/Extra%20LLM%20Tokens-0-2ecc71?style=flat-square)
+![Dependencies: Zero](https://img.shields.io/badge/Dependencies-Python%20Stdlib%20%2B%20Three.js-ffbe5c?style=flat-square)
+![License: MIT](https://img.shields.io/badge/License-MIT-b794f4?style=flat-square)
+
+A lightweight, **0-token, zero-dependency** 3D virtual office visualizer made specifically for **Google Antigravity** (`~/.gemini/antigravity/brain/` and `~/.gemini/config/`). Powered by **Blender Cycles-baked GLBs + vanilla Three.js + Python stdlib** — no `npm install`, no Docker, no database, and **0 extra LLM tokens**.
 
 ![FJRX Visual Office Preview](docs/preview.png)
+
+## Built Specifically for Google Antigravity
+
+- **Reads Antigravity's native logs (`transcript.jsonl`):** Watches only the last 48 KB of `~/.gemini/antigravity/brain/<id>/.system_generated/logs/transcript.jsonl` — zero adapters, zero API keys, and **0 extra tokens**.
+- **Auto-discovers your Antigravity Agents & Plugins:** Automatically scans `~/.gemini/config/plugins/*/agents/*.md`, `~/.gemini/config/agents/*.md`, and `<workspace>/.agents/` so every new agent you install spawns onto an open desk automatically.
+- **Tracks real Antigravity tools & context tokens:** Translates live tool calls (`edit_file`, `write_file`, `run_command`, `call_mcp_tool`, `read_file`, `invoke_subagent`) into animations and displays each conversation's live token usage bar.
 
 ## Features
 
 - **Cinematic Lo-Fi Night Attic (Cycles Baked, ~3 MB total):** Warm timber rafters, crescent-moon skylight, twinkling fairy lights, 10 work desks, plus a cozy break room with **2 retro arcade cabinets**, a **ping-pong table**, an **espresso coffee bar**, and a **nap sofa & beanbag**.
-- **0 LLM Tokens & Featherweight:** Python watches only the last 48 KB of local Antigravity `transcript.jsonl` files (`~/.gemini/antigravity/brain/`) — zero API calls, ~20 MB RAM, smooth 60 fps in any browser.
-- **Auto-Discovers Your Agents (No Setup Required):** Automatically detects agents from your installed plugins (`~/.gemini/config/plugins/*/agents/*.md`), standalone Custom Agents (`~/.gemini/config/agents/*.md`), and live active sessions, spawning cute articulated chibi characters onto open desks (up to 10 agents).
 - **Living Idle Lounge AI:**
   - When **idle**, agents walk along the aisles to random free lounge spots — **playing arcade cabinets**, **playing ping-pong** (with a live bouncing ball!), **grabbing espresso**, **browsing bookshelves**, or **napping on the sofa (`Zzz`)**.
   - When **working** or **waiting for input**, they briskly walk back to their own desk, sit down, and type / render (with spinning status ring) / wave for attention.
-- **Live Context Token Meter:** Click any character or bottom roster chip to inspect their current tool, last task snippet, and context token fullness.
-- **Built-in Demo Mode:** Click **Mode: Live / Demo Animasi** (or visit `/?demo=1`) to preview all work & lounge animations immediately.
+- **Built-in Demo Mode:** Click **Mode: Live / Demo Animasi** (or visit `/?demo=1`) to preview all work & lounge animations immediately, even without active Antigravity chats.
 
 ---
 
 ## Quick Start
 
-**Requirements:** Python 3.10+ and any modern browser. Nothing else to install!
+**Requirements:** **Google Antigravity** + **Python 3.10+** + any modern browser. Nothing else to install!
 
 ### Windows
 Double-click **`START_OFFICE.bat`** — it starts the local server and opens `http://127.0.0.1:3333`.
