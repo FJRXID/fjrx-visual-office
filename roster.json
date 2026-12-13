@@ -1,0 +1,53 @@
+{
+  "studioName": "FJRX VISUAL OFFICE",
+  "maxDesks": 10,
+  "autoDiscoverAgents": true,
+  "activeThresholdSeconds": 90,
+  "waitingThresholdSeconds": 600,
+  "desks": [
+    {
+      "id": "architect",
+      "name": "Architect",
+      "subtitle": "System · Engine · Refactor",
+      "accent": "#6ec8ff",
+      "sweater": "#4686b8",
+      "hair": "#2b1910",
+      "accessory": "glasses",
+      "conversationIds": [],
+      "keywords": ["architect", "engine", "refactor", "shader", "config", "plugin"]
+    },
+    {
+      "id": "builder",
+      "name": "Builder",
+      "subtitle": "Code · 3D · Features",
+      "accent": "#ffbe5c",
+      "sweater": "#d68934",
+      "hair": "#3f2214",
+      "accessory": "beanie",
+      "conversationIds": [],
+      "keywords": ["builder", "feature", "blender", "three", "render", "component"]
+    },
+    {
+      "id": "designer",
+      "name": "Designer",
+      "subtitle": "UI · Media · Audio",
+      "accent": "#ff879c",
+      "sweater": "#cc5971",
+      "hair": "#4a2312",
+      "accessory": "headphones",
+      "conversationIds": [],
+      "keywords": ["designer", "audio", "sfx", "style", "css", "ui", "theme"]
+    },
+    {
+      "id": "publisher",
+      "name": "Publisher",
+      "subtitle": "Release · Upload · Ops",
+      "accent": "#6ee6b5",
+      "sweater": "#439978",
+      "hair": "#26160e",
+      "accessory": "beret",
+      "conversationIds": [],
+      "keywords": ["publisher", "upload", "deploy", "release", "git", "youtube"]
+    }
+  ]
+}

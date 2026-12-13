@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Personal local roster override (keeps private conversation IDs out of git)
+roster.local.json
+
+# Blender auto-backups
+blender/*.blend1
+blender/*.blend2
+
+# OS clutter
+.DS_Store
+Thumbs.db
