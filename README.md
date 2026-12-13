@@ -54,7 +54,7 @@ python3 server.py --self-check   # Runs built-in unit self-check
 
 You do **not** need any special plugin to use FJRX Visual Office — any active Antigravity conversation or agent works automatically.
 
-To customize desk names, sweater colors, accessories (`glasses`, `beanie`, `headphones`, `beret`, `cap`), or pin specific conversation IDs without committing private IDs to git, copy `roster.json` to **`roster.local.json`** (automatically git-ignored!) and edit it freely:
+To customize your studio name (updates **both** the top-left HUD badge and the glowing **3D wooden wall sign** inside the attic!), desk roles, sweater colors, accessories (`glasses`, `beanie`, `headphones`, `beret`, `cap`), or pin specific conversation IDs without committing private IDs to git, copy `roster.json` to **`roster.local.json`** (automatically git-ignored!) and edit it freely:
 
 ```bash
 cp roster.json roster.local.json

@@ -224,6 +224,52 @@ function makeArcadeTexture(idx) {
   return tex;
 }
 
+function makeWallSignTexture(text) {
+  const c = document.createElement("canvas");
+  c.width = 512; c.height = 112;
+  const g = c.getContext("2d");
+  const grad = g.createLinearGradient(0, 0, 0, 112);
+  grad.addColorStop(0, "#24140c");
+  grad.addColorStop(1, "#180d08");
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 512, 112);
+  g.strokeStyle = "#d9a25f";
+  g.lineWidth = 6;
+  g.strokeRect(6, 6, 500, 100);
+  const label = (text || "FJRX STUDIO").toUpperCase();
+  let fontSize = 54;
+  g.font = `800 ${fontSize}px 'Segoe UI', system-ui, sans-serif`;
+  while (g.measureText(label).width > 456 && fontSize > 24) {
+    fontSize -= 2;
+    g.font = `800 ${fontSize}px 'Segoe UI', system-ui, sans-serif`;
+  }
+  g.textAlign = "center";
+  g.textBaseline = "middle";
+  g.shadowColor = "rgba(255, 210, 130, 0.75)";
+  g.shadowBlur = 12;
+  g.fillStyle = "#fff1cc";
+  g.fillText(label, 256, 58);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+// Dynamic 3D wall plaque covering the baked sign so `studioName` in roster.json updates the 3D wall too
+const wallSignMat = new THREE.MeshBasicMaterial({ map: makeWallSignTexture("FJRX STUDIO") });
+const wallSignMesh = new THREE.Mesh(new THREE.PlaneGeometry(2.36, 0.42), wallSignMat);
+wallSignMesh.position.set(0.35, 1.50, -4.92);
+scene.add(wallSignMesh);
+let currentWallSignText = "FJRX STUDIO";
+
+function updateWallSign(text) {
+  const next = (text || "FJRX STUDIO").trim();
+  if (next === currentWallSignText) return;
+  currentWallSignText = next;
+  if (wallSignMat.map) wallSignMat.map.dispose();
+  wallSignMat.map = makeWallSignTexture(next);
+  wallSignMat.needsUpdate = true;
+}
+
 function makeZzzSprite() {
   const c = document.createElement("canvas");
   c.width = 128; c.height = 128;
@@ -533,7 +579,9 @@ function formatTokens(n) {
 
 function applyPayload(payload, snapInstant = false) {
   if (!payload || !Array.isArray(payload.desks) || !charTemplateScene) return;
-  studioNameEl.textContent = payload.studioName || "FJRX STUDIO";
+  const sName = payload.studioName || "FJRX STUDIO";
+  studioNameEl.textContent = sName;
+  updateWallSign(sName);
 
   let working = 0, waiting = 0, lounge = 0;
   payload.desks.forEach((d) => {
